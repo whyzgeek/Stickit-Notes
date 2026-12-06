@@ -61,6 +61,20 @@ within 4 s (`SIGALRM`, plus `timeout` in `hooks.json`), never raise, always
 exit 0. Errors are logged to `.state/stickit.log`. A hook that fails costs the
 session nothing.
 
+## OpenCode
+
+OpenCode has no hook commands, so `opencode/plugins/stickit-notes.js` (V2
+plugin API) stands in for `SessionStart`: at startup and every 60 s it runs
+`stickit hook session-start` with `{"cwd": <project dir>}` and pushes the
+returned `additionalContext` as system text from a `context` hook on every
+model call. It follows the same contract as the hooks: if the CLI is missing
+or fails, nothing is added and the session carries on. The reminder hooks
+(`UserPromptSubmit`, `PostToolUse`, `Stop`, `PreCompact`) are not ported.
+`opencode/skills/` holds the OpenCode versions of the two skills: the CLI on
+`PATH` instead of `${CLAUDE_PLUGIN_ROOT}`, OpenCode's question tool, and
+`AGENTS.md` as the graduate target. `tests/test_opencode.py` keeps their CLI
+commands in step with the Claude Code skills and runs the plugin under node.
+
 ## Ranking
 
 1. Keep `active` lessons whose scope matches this host or project.

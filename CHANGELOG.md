@@ -6,6 +6,12 @@ All notable changes are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+- OpenCode support: `opencode/plugins/stickit-notes.js` adds the lesson
+  triggers to every session through the V2 plugin API (re-read every minute),
+  and `opencode/skills/` has OpenCode versions of the `harvest` and `stickit`
+  skills. Install steps are in the README. The harvest reminder is not ported.
+
 ## [0.1.0] - 2026-11-26
 
 ### Added

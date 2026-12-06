@@ -1,6 +1,6 @@
 # stickit-notes
 
-**Shareable lessons learned for Claude Code.** `/harvest` turns what a session
+**Shareable lessons learned for Claude Code and OpenCode.** `/harvest` turns what a session
 taught into short, general lessons, each with a *trigger question*. They live
 in a git repo you own (public if you like). Every new Claude Code session, on
 any machine and for anyone who uses your lessons, starts with those questions
@@ -68,6 +68,34 @@ others to use your lessons) and pass it as the remote:
 
 `--clone` puts your notes where the hooks look for them. Until it is done,
 each session shows a one-line hint.
+
+### OpenCode
+
+stickit-notes also works in [OpenCode](https://opencode.ai) (V2 plugin API).
+Install the CLI, copy the two skills and the plugin into OpenCode's global
+folders, then create or clone your store:
+
+```bash
+git clone https://github.com/whyzgeek/stickit-notes && cd stickit-notes
+pipx install .                    # or: uv tool install .
+mkdir -p ~/.config/opencode/skills ~/.config/opencode/plugins
+cp -r opencode/skills/stickit opencode/skills/harvest ~/.config/opencode/skills/
+cp opencode/plugins/stickit-notes.js ~/.config/opencode/plugins/
+stickit init                      # or: stickit init --clone <your notes repo>
+```
+
+Restart OpenCode. Differences from Claude Code:
+
+- The plugin adds the trigger lines to the system prompt on every model call
+  and re-reads them every minute, so new lessons appear without a restart.
+- There is no end-of-session reminder to harvest yet.
+- `graduate` writes universal lessons to `~/.config/opencode/AGENTS.md`
+  (the OpenCode skill passes `--file`); project lessons go to `AGENTS.md`.
+- OpenCode has no built-in memory, so harvest's second source is a memory
+  plugin's session file when one is installed, and is skipped otherwise.
+
+If `stickit` is not on OpenCode's PATH, set `STICKIT_BIN` to its full path.
+To update, `git pull`, reinstall the CLI and copy the files again.
 
 ## Use
 
