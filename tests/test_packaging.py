@@ -89,7 +89,16 @@ def test_no_personal_data_in_repo() -> None:
             for part in path.parts
         ):
             continue
-        if path.is_file() and path.suffix in {".md", ".py", ".json", ".toml", ".yml", ".sh", ""}:
+        if path.is_file() and path.suffix in {
+            ".md",
+            ".py",
+            ".js",
+            ".json",
+            ".toml",
+            ".yml",
+            ".sh",
+            "",
+        }:
             text = path.read_text(errors="ignore")
             where = path.relative_to(ROOT)
             for match in email.finditer(text):

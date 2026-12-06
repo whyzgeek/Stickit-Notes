@@ -601,7 +601,7 @@ def cmd_hook(app: App, args: argparse.Namespace) -> int:
 def build_parser() -> argparse.ArgumentParser:  # noqa: PLR0915 - flat, declarative
     parser = argparse.ArgumentParser(
         prog="stickit",
-        description="Portable lessons-learned notes for Claude Code.",
+        description="Portable lessons-learned notes for Claude Code and OpenCode.",
         epilog="Store: $STICKIT_DIR or ~/stickit-notes-data. Docs: "
         "https://github.com/whyzgeek/stickit-notes",
     )
