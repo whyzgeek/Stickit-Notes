@@ -72,15 +72,16 @@ each session shows a one-line hint.
 ### OpenCode
 
 stickit-notes also works in [OpenCode](https://opencode.ai) (V2 plugin API).
-Install the CLI, copy the two skills and the plugin into OpenCode's global
-folders, then create or clone your store:
+Install the CLI, copy the two skills, the two command files and the plugin
+into OpenCode's global folders, then create or clone your store:
 
 ```bash
 git clone https://github.com/whyzgeek/stickit-notes && cd stickit-notes
 pipx install .                    # or: uv tool install .
-mkdir -p ~/.config/opencode/skills ~/.config/opencode/plugins
+mkdir -p ~/.config/opencode/skills ~/.config/opencode/plugins ~/.config/opencode/commands
 cp -r opencode/skills/stickit opencode/skills/harvest ~/.config/opencode/skills/
 cp opencode/plugins/stickit-notes.js ~/.config/opencode/plugins/
+cp opencode/commands/stickit.md opencode/commands/harvest.md ~/.config/opencode/commands/
 stickit init                      # or: stickit init --clone <your notes repo>
 ```
 
@@ -89,6 +90,9 @@ Restart OpenCode. Differences from Claude Code:
 - The plugin adds the trigger lines to the system prompt on every model call
   and re-reads them every minute, so new lessons appear without a restart.
 - There is no end-of-session reminder to harvest yet.
+- OpenCode skills are not slash commands, so the two command files make
+  `/stickit` and `/harvest` available in the TUI; they just hand off to the
+  skills.
 - `graduate` writes universal lessons to `~/.config/opencode/AGENTS.md`
   (the OpenCode skill passes `--file`); project lessons go to `AGENTS.md`.
 - OpenCode has no built-in memory, so harvest's second source is a memory
