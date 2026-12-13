@@ -11,6 +11,9 @@ All notable changes are documented here. The format follows
   triggers to every session through the V2 plugin API (re-read every minute),
   and `opencode/skills/` has OpenCode versions of the `harvest` and `stickit`
   skills. Install steps are in the README. The harvest reminder is not ported.
+  OpenCode's harvest reads the same auto memory folder as Claude Code
+  (`~/.claude/projects/<project>/memory/`), as written by Claude Code or a
+  compatible plugin such as opencode-claude-memory.
 
 ## [0.1.0] - 2026-11-26
 

@@ -1,6 +1,6 @@
 ---
 name: harvest
-description: Distill the shareable lessons learned in this session (and its session memory, if a memory plugin keeps one) into the stickit-notes store, so every future session on any machine, and anyone the user shares with, can use them. Use when the user invokes the harvest skill (/harvest), or asks to save, keep, capture or remember lessons, learnings, gotchas or "what we learned" from this session.
+description: Distill the shareable lessons learned in this session (and the project's auto memory, if one exists) into the stickit-notes store, so every future session on any machine, and anyone the user shares with, can use them. Use when the user invokes the harvest skill (/harvest), or asks to save, keep, capture or remember lessons, learnings, gotchas or "what we learned" from this session.
 ---
 
 # Harvest lessons into stickit-notes
@@ -8,7 +8,7 @@ description: Distill the shareable lessons learned in this session (and its sess
 Goal: turn what this session taught into a few durable, **shareable** lessons,
 each with a **trigger question** that will fire at the right moment in a
 future session. stickit-notes holds lessons that would help anyone; private
-and machine-specific knowledge stays in session memory and the project's
+and machine-specific knowledge stays in auto memory and the project's
 instructions, untouched. Quality over quantity: three sharp lessons beat ten
 vague ones. The user approves every lesson before it is written.
 
@@ -34,25 +34,27 @@ Sources, in this order:
    when it was not obvious; traps in tools, environments or workflows; user
    preferences about how to work. If the user passed a focus with the skill
    (e.g. "the router debugging"), stay inside it.
-2. **Session memory, if any (read-only).** OpenCode has no built-in memory,
-   so this source only exists when a memory plugin is installed. A
-   short-term memory plugin (stm, from `opencode-short-term-memory`) writes
-   one file per session to `<project dir>/.opencode/memory/stm-<session id>.md`
-   (the project dir is where OpenCode was started; session ids look like
-   `ses_…`). Find this session's file with:
+2. **Auto memory of the current project (read-only).** This is the same
+   memory folder Claude Code uses (`~/.claude/projects/<project>/memory/`).
+   OpenCode has no built-in memory; the folder is written by Claude Code and,
+   from OpenCode, by a Claude Code-compatible memory plugin such as
+   `opencode-claude-memory`. When such a plugin is active, the system prompt
+   names the folder ("persistent, file-based memory system at ..."). If it
+   does not, find the folder with:
 
    ```bash
-   d="$PWD/.opencode/memory"; s="${OPENCODE_SESSION_ID:-}"
-   f=""; [ -n "$s" ] && for c in "$d/stm-$s.md" "$d/stm-ses_$s.md"; do [ -f "$c" ] && f="$c" && break; done
-   [ -z "$f" ] && f=$(ls -t "$d"/stm-ses_*.md 2>/dev/null | head -1)
-   echo "${f:-none}"
+   r=$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null) && r=$(dirname "$r") || r=$PWD
+   r=$(cd "$r" && pwd -P)
+   d="${CLAUDE_CONFIG_DIR:-$HOME/.claude}/projects/$(printf '%s' "$r" | sed 's/[^a-zA-Z0-9]/-/g')/memory"
+   [ -f "$d/MEMORY.md" ] && echo "$d" || echo none
    ```
 
-   It tries the exact session file first, then falls back to the most
-   recently updated one (this session's, since stm rewrites it after every
-   turn). Read that file and look for durable lessons or feedback worth
-   capturing; if it prints `none`, skip this source. **Never edit, move or
-   delete memory files** — they belong to the memory plugin, not to stickit.
+   (The project is the main git checkout, or the start folder outside git.)
+   If it prints `none`, skip this source. Otherwise read its `MEMORY.md`
+   index, then only the entries that look like durable lessons, mainly
+   `feedback` and `user` types. **Never edit, move or delete auto memory
+   files** — they belong to Claude Code and the memory plugin, not to
+   stickit.
 
 Keep only what passes the **sharing test**: *would this help someone else, on
 a different machine, in a different project?* Skip anything that is:
@@ -82,7 +84,7 @@ same thing; improve it instead of duplicating) or **skip**.
   incident, told without names, hosts or private details) and
   `**How to apply:**` (concrete steps). Under about 120 words.
 - **scope**: `universal`. (The format also supports `host:`/`project:`
-  scopes, but /harvest does not propose them; that knowledge stays in session
+  scopes, but /harvest does not propose them; that knowledge stays in auto
   memory and project notes.)
 - **tags**: 1–4 lowercase words (e.g. `git`, `testing`, `workflow`).
 - **id**: short kebab-case slug of the idea (e.g.

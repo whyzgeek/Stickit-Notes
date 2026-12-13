@@ -95,8 +95,13 @@ Restart OpenCode. Differences from Claude Code:
   skills.
 - `graduate` writes universal lessons to `~/.config/opencode/AGENTS.md`
   (the OpenCode skill passes `--file`); project lessons go to `AGENTS.md`.
-- OpenCode has no built-in memory, so harvest's second source is a memory
-  plugin's session file when one is installed, and is skipped otherwise.
+- OpenCode has no built-in memory, so harvest's second source is the
+  project's Claude Code auto memory folder
+  (`~/.claude/projects/<project>/memory/`), the same files Claude Code uses.
+  A Claude Code-compatible plugin such as
+  [opencode-claude-memory](https://github.com/kuitos/opencode-claude-memory)
+  writes there from OpenCode. Harvest skips this source when the folder does
+  not exist.
 
 If `stickit` is not on OpenCode's PATH, set `STICKIT_BIN` to its full path.
 To update, `git pull`, reinstall the CLI and copy the files again.
